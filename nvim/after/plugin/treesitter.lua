@@ -18,6 +18,8 @@ local parsers = {
 	"json", "yaml", "toml",
 	-- No "cabal": nvim-treesitter main has no such parser
 	"haskell",
+	-- R.nvim: "r" for R scripts, "csv" for its data-frame viewer
+	"r", "csv",
 }
 
 -- Install anything missing. ts.install() is async, so this does not block

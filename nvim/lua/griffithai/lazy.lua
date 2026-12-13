@@ -72,13 +72,39 @@ require('lazy').setup({
 
   -- LSP
   'neovim/nvim-lspconfig';
-  'hrsh7th/nvim-cmp';
-  'hrsh7th/cmp-nvim-lsp';
-  'hrsh7th/cmp-buffer';
-  'hrsh7th/cmp-path';
-  'hrsh7th/cmp-cmdline';
   'williamboman/mason.nvim';
   'williamboman/mason-lspconfig.nvim';
+
+  -- Completion. Pinned to 1.* so lazy.nvim installs a release tag, which is
+  -- what makes blink download its prebuilt fuzzy-matcher binary.
+  {
+    'saghen/blink.cmp',
+    version = '1.*',
+    opts = {
+      -- <CR> accepts, as nvim-cmp did
+      keymap = { preset = 'enter' },
+      completion = { documentation = { auto_show = true } },
+      sources = {
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
+      },
+      fuzzy = { implementation = 'prefer_rust_with_warning' },
+    },
+    opts_extend = { 'sources.default' },
+  };
+
+  -- R: console, object browser, and a built-in language server that completes
+  -- objects from the running R session (including data-frame columns).
+  -- R.nvim only splits vertically if the window is wider than
+  -- min_editor_width + rconsole_width + 1 + numberwidth; the 80/80 defaults
+  -- exceed this 158-column tmux window, so it falls back to a horizontal split.
+  {
+    'R-nvim/R.nvim',
+    lazy = false,
+    opts = {
+      rconsole_width = 60,
+      min_editor_width = 20,
+    },
+  };
 
   -- Copilot
   'github/copilot.vim';

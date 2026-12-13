@@ -14,12 +14,10 @@ require('mason-lspconfig').setup({
 
 
 
--- Add cmp_nvim_lsp capabilities settings to lspconfig
+-- Add blink.cmp capabilities settings to every server
 -- This should be executed before you configure any language server
-local cmp_capabilities = require('cmp_nvim_lsp').default_capabilities()
-
 vim.lsp.config('*', {
-  capabilities = cmp_capabilities,
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
   -- you could also define `on_attach`, `root_markers`, etc here
 })
 
@@ -59,8 +57,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- You'll find a list of language servers here:
 -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
 
-local cmp = require('cmp')
---
 -- Configure jdtls
 vim.lsp.config('jdtls', {
   cmd = { 'jdtls' },
@@ -94,6 +90,24 @@ vim.lsp.config('hls', {
   },
 })
 
+-- R's `languageserver` package from the normal R library, not Mason.
+-- R.nvim's built-in server already covers completion, hover, navigation and
+-- rename (and only it knows the live R session), so drop those capabilities
+-- here and keep this server for lintr diagnostics and styler formatting.
+vim.lsp.config('r_language_server', {
+  on_init = function(client)
+    local caps = client.server_capabilities
+    for _, provider in ipairs({
+      'completionProvider', 'hoverProvider', 'signatureHelpProvider',
+      'definitionProvider', 'referencesProvider', 'implementationProvider',
+      'documentHighlightProvider', 'documentSymbolProvider',
+      'workspaceSymbolProvider', 'renameProvider',
+    }) do
+      caps[provider] = nil
+    end
+  end,
+})
+
 -- enable servers
 vim.lsp.enable('lua_ls') -- Lua LS
 vim.lsp.enable('pyright') -- Python LS
@@ -103,26 +117,7 @@ vim.lsp.enable('clangd') -- C/C++
 vim.lsp.enable('omnisharp') -- C#
 vim.lsp.enable('rust_analyzer') -- Rust
 vim.lsp.enable('hls') -- Haskell
-
-cmp.setup({
-	sources = {
-		{ name = 'nvim_lsp' },
-	},
-	snippet = {
-		expand = function(args)
-			-- You need Neovim v0.10 to use vim.snippet
-			vim.snippet.expand(args.body)
-		end,
-	},
-	mapping = {
-		['<C-n>'] = cmp.mapping.select_next_item(),
-		['<C-p>'] = cmp.mapping.select_prev_item(),
-		['<C-d>'] = cmp.mapping.scroll_docs(-4),
-		['<C-f>'] = cmp.mapping.scroll_docs(4),
-		['<C-Space>'] = cmp.mapping.complete(),
-		['<CR>'] = cmp.mapping.confirm({ select = true }),
-	},
-})
+vim.lsp.enable('r_language_server') -- R
 
 -- Configure diagnostics
 vim.diagnostic.config({
