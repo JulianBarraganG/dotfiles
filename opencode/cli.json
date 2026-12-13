@@ -1,0 +1,19 @@
+{
+  "keybinds": {
+    "input.newline": "alt+return"
+  },
+  "session": {
+    "tps": true,
+    "thinking": "hide",
+    "verbosity": "low",
+    "permissions": "prompt",
+    "sidebar": "hide"
+  },
+  "theme": {
+    "name": "palenight"
+  },
+  "animations": true,
+  "tabs": {
+    "layout": "horizontal"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ornith 9B",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "ornith-32k": {
+          "name": "Ornith 9B (32K)"
+        }
+      }
+    }
+  },
+  "model": "ollama/ornith-32k"
