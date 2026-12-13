@@ -14,8 +14,9 @@ contents mirror `~`, so `stow <pkg>` symlinks them into place.
 sudo apt install stow git tmux neovim
 git clone https://github.com/<you>/dotfiles ~/dotfiles
 cd ~/dotfiles && stow nvim tmux
-git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm   # then prefix+I in tmux
 ```
+
+tmux installs TPM and its plugins on first start; lazy.nvim does the same for Neovim.
 
 Stow refuses to overwrite real files: move any existing `~/.config/nvim` or `~/.config/tmux` aside first.
 
